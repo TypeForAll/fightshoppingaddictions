@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkyCart Marketplace Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="mainbar">
+      <button id="homeLink" class="logo" type="button" aria-label="SkyCart home">
+        <span class="logo-mark">S</span>
+        <span>SkyCart</span>
+      </button>
+      <button id="locationBtn" class="location" type="button">
+        <small>Deliver to</small>
+        <strong>Demo Neighborhood</strong>
+      </button>
+      <form id="searchForm" class="search" role="search">
+        <select id="categorySelect" aria-label="Department"></select>
+        <input id="searchInput" type="search" placeholder="Search SkyCart" autocomplete="off">
+        <button type="submit" aria-label="Search">Search</button>
+      </form>
+      <button id="ordersBtn" class="header-link" type="button"><small>Returns</small><strong>& Orders</strong></button>
+      <button id="cartBtn" class="cart-link" type="button"><span id="cartCount">0</span><strong>Cart</strong></button>
+    </div>
+    <nav class="subnav" aria-label="Departments">
+      <button id="menuBtn" type="button">All</button>
+      <div id="categoryRail" class="category-rail"></div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="disclaimer" aria-label="Simulation notice">
+      <strong>Fictional shopping demo.</strong> No real money, checkout, payment, account, shipping, or delivery exists here. All prices, orders, reviews, and tracking are simulated.
+    </section>
+
+    <section id="homeScreen" class="screen">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">Prime-style marketplace flow, original brand</p>
+          <h1>Today’s SkyCart picks</h1>
+          <p>Browse generated products, open dedicated product pages, add demo items to a cart, and track fictional packages through a neighborhood map.</p>
+        </div>
+        <div id="heroDeal" class="hero-card"></div>
+      </div>
+      <div id="homeSections"></div>
+    </section>
+
+    <section id="resultsScreen" class="screen hidden">
+      <div class="results-layout">
+        <aside class="filters">
+          <h2>Filters</h2>
+          <button class="filter-chip active" type="button" data-filter="all">All</button>
+          <button class="filter-chip" type="button" data-filter="deals">Deals</button>
+          <button class="filter-chip" type="button" data-filter="top">Top rated</button>
+          <button class="filter-chip" type="button" data-filter="stock">In stock</button>
+          <p>Every result is generated for this demo and uses original product art.</p>
+        </aside>
+        <section class="results-main">
+          <div class="screen-heading">
+            <div>
+              <h1 id="resultsTitle">Results</h1>
+              <p id="resultsSummary"></p>
+            </div>
+            <select id="sortSelect" aria-label="Sort results">
+              <option value="relevance">Sort: Relevance</option>
+              <option value="rating">Sort: Rating</option>
+              <option value="price-low">Sort: Price low to high</option>
+              <option value="price-high">Sort: Price high to low</option>
+            </select>
+          </div>
+          <div id="resultsGrid" class="results-list"></div>
+        </section>
+      </div>
+    </section>
+
+    <section id="productScreen" class="screen product-page hidden">
+      <div class="gallery">
+        <div id="thumbRail" class="thumb-rail" aria-label="Product thumbnails"></div>
+        <div class="main-image-card">
+          <button id="viewerBtn" class="image-action" type="button">Full Screen</button>
+          <button id="spinBtn" class="spin-action" type="button">360 View</button>
+          <div id="zoomLens" class="zoom-lens"></div>
+          <img id="mainImage" class="main-image" alt="">
+        </div>
+      </div>
+      <article class="product-info">
+        <button id="brandStore" class="store-link" type="button"></button>
+        <h1 id="productTitle"></h1>
+        <div class="rating-line">
+          <span id="stars" class="stars"></span>
+          <span id="ratingText"></span>
+          <a href="#reviewsScreen" id="reviewJump"></a>
+        </div>
+        <p id="summary" class="summary"></p>
+        <div class="meta-grid">
+          <div><span>Availability</span><strong id="availability"></strong></div>
+          <div><span>Purchased</span><strong id="purchases"></strong></div>
+          <div><span>SKU</span><strong id="sku"></strong></div>
+        </div>
+        <section>
+          <h2>About this item</h2>
+          <ul id="bulletList" class="bullet-list"></ul>
+        </section>
+        <section>
+          <h2>Product Specifications</h2>
+          <dl id="specList" class="spec-list"></dl>
+        </section>
+      </article>
+      <aside class="buy-box">
+        <div class="price-stack">
+          <span id="price" class="price"></span>
+          <span id="discount" class="discount"></span>
+          <span id="originalPrice" class="original-price"></span>
+          <strong id="savings" class="savings"></strong>
+        </div>
+        <div class="delivery-box">
+          <strong>FREE Demo Delivery</strong>
+          <span id="deliveryWindow"></span>
+          <span>Ships from SkyCart Distribution Center</span>
+          <span>Sold by SkyCart</span>
+        </div>
+        <label for="quantity">Quantity</label>
+        <div class="qty-control">
+          <button id="qtyDown" type="button">-</button>
+          <input id="quantity" type="number" value="1" min="1" max="9">
+          <button id="qtyUp" type="button">+</button>
+        </div>
+        <button id="addCart" class="primary-btn" type="button">Add to Cart</button>
+        <button id="buyNow" class="order-btn" type="button">Place Simulated Order</button>
+        <button id="wishlist" class="secondary-btn" type="button">Add to Wishlist</button>
+        <button id="share" class="secondary-btn" type="button">Share</button>
+        <p>No payment form exists. This button only creates a fake order.</p>
+      </aside>
+    </section>
+
+    <section id="recommendationsScreen" class="screen product-extra hidden">
+      <h2>Frequently bought together</h2>
+      <div id="bundleRow" class="product-row"></div>
+      <h2>Customers also viewed</h2>
+      <div id="alsoViewed" class="product-row"></div>
+    </section>
+
+    <section id="reviewsScreen" class="screen product-extra hidden">
+      <div class="screen-heading">
+        <div>
+          <h2>Customer reviews</h2>
+          <p id="reviewSummary"></p>
+        </div>
+        <button id="loadReviews" class="secondary-btn" type="button">Load More Reviews</button>
+      </div>
+      <div id="reviewList" class="review-list"></div>
+    </section>
+
+    <section id="cartScreen" class="screen hidden">
+      <div class="screen-heading">
+        <div>
+          <h1>Shopping Cart</h1>
+          <p>This is a simulated cart. There is no checkout or payment.</p>
+        </div>
+        <button id="cartOrderBtn" class="order-btn compact" type="button">Place Simulated Order</button>
+      </div>
+      <div id="cartList" class="cart-list"></div>
+    </section>
+
+    <section id="ordersScreen" class="screen hidden">
+      <div class="screen-heading">
+        <div>
+          <h1>Your Orders</h1>
+          <p>Fake order history for the current demo session.</p>
+        </div>
+      </div>
+      <div id="ordersList" class="orders-list"></div>
+    </section>
+
+    <section id="trackingScreen" class="screen hidden">
+      <div class="screen-heading">
+        <div>
+          <h1>Package Tracking</h1>
+          <p id="trackingLead">Tracking appears here after a simulated order is placed.</p>
+        </div>
+        <button id="cancelOrder" class="secondary-btn danger" type="button">Cancel Order</button>
+      </div>
+      <div class="tracking-layout">
+        <div class="city-map">
+          <svg class="map-roads" viewBox="0 0 900 520" aria-hidden="true">
+            <path class="route-back" d="M88 92 C210 92 220 186 322 186 L512 186 C626 186 625 286 706 286 C785 286 803 363 815 430" />
+            <path id="activeRoute" class="route-front" d="M88 92 C210 92 220 186 322 186 L512 186 C626 186 625 286 706 286 C785 286 803 363 815 430" />
+            <path class="side-road" d="M122 430 H812" />
+            <path class="side-road" d="M430 72 V460" />
+            <path class="side-road" d="M64 254 H838" />
+          </svg>
+          <div class="map-block block-a"></div>
+          <div class="map-block block-b"></div>
+          <div class="map-block block-c"></div>
+          <div class="map-house house-a"></div>
+          <div class="map-house house-b"></div>
+          <div class="map-house house-c"></div>
+          <div class="map-house house-d"></div>
+          <div class="map-label label-a">Maple Court</div>
+          <div class="map-label label-b">Oak Terrace</div>
+          <div class="map-label label-c">Cedar Loop</div>
+          <div class="map-dot warehouse-dot">SkyCart Hub</div>
+          <div class="map-dot checkpoint-dot">Sort Center</div>
+          <div class="map-dot home-dot">Your Address</div>
+          <div id="truck" class="truck" aria-label="Delivery truck"><span class="truck-cab"></span><span class="truck-box">Sky</span></div>
+        </div>
+        <div class="tracking-card">
+          <strong id="trackingStatus">No active order</strong>
+          <p id="trackingMessage">Place a simulated order to start slower neighborhood tracking.</p>
+          <div id="trackingMeta" class="tracking-meta"></div>
+          <ol id="trackingSteps" class="tracking-steps"></ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="imageViewer" class="viewer" aria-hidden="true">
+    <button id="closeViewer" class="viewer-close" type="button">Close</button>
+    <button id="prevImage" class="viewer-nav viewer-prev" type="button" aria-label="Previous image">‹</button>
+    <img id="viewerImage" alt="">
+    <button id="nextImage" class="viewer-nav viewer-next" type="button" aria-label="Next image">›</button>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
